@@ -1,0 +1,127 @@
+/* ── Dark theme ──
+   Same page on the deep blue-to-purple gradient, with light text. Loaded after benefits.css,
+   so it only needs to override colors. */
+
+body.theme-dark {
+  background-color: #123f93;
+
+  /* Light-on-dark versions of the page's text tokens. Everything that reads these
+     (body copy, intros, list text, labels) switches automatically. */
+  --text: #ffffff;
+  --body-text: rgba(255, 255, 255, 0.84);
+  --muted: rgba(255, 255, 255, 0.8);
+  --brand-slate: #b3d3fb;
+  --border: rgba(255, 255, 255, 0.28);
+}
+
+body.theme-dark::before {
+  background: #123f93 url("../images/backgrounds/new-york-gradient.jpg") center / cover no-repeat;
+}
+
+/* ── Links and buttons ── */
+.theme-dark a { color: #8fc3ff; }
+.theme-dark a:hover { color: #fff; }
+
+/* The blue pill disappears into a blue background, so buttons go white */
+.theme-dark .btn,
+.theme-dark .btn.btn-secondary {
+  background: #fff;
+  color: var(--brand-primary) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.theme-dark .btn:hover,
+.theme-dark .btn.btn-secondary:hover { background: var(--brand-blue-pale); }
+
+/* ── Hero ── */
+.theme-dark .gradient-title {
+  background: linear-gradient(90deg, #FFD58A 0%, #FF9EC4 25%, #E4B4FF 50%, #A9BBFF 75%, #8FDBFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.theme-dark .hero-centered .lead { color: rgba(255, 255, 255, 0.88); }
+.theme-dark .hero-centered .lead strong { color: #fff; }
+
+/* At-a-glance cards: frosted glass instead of white boxes */
+.theme-dark .card.glance-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.theme-dark .glance-value { color: #fff; }
+.theme-dark .glance-label { color: rgba(255, 255, 255, 0.84); }
+
+/* ── Table of contents ── */
+.theme-dark .toc-link:not([aria-selected="true"]) { color: rgba(255, 255, 255, 0.88); }
+
+.theme-dark .toc-link:not([aria-selected="true"]):hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.theme-dark .toc-link:focus-visible,
+.theme-dark .carousel-btn:focus-visible,
+.theme-dark .carousel-dot:focus-visible,
+.theme-dark .carousel-track:focus-visible { outline-color: #fff; }
+
+.theme-dark .toc-home { color: #8fc3ff; }
+
+@media (max-width: 900px) {
+  .theme-dark .toc {
+    background: rgba(12, 42, 105, 0.88);
+    border-bottom-color: rgba(255, 255, 255, 0.18);
+  }
+}
+
+/* ── Headings ── */
+.theme-dark .pane > h2,
+.theme-dark .pane-sub,
+.theme-dark .coverage-card > h3:first-of-type,
+.theme-dark .benefit-group h3,
+.theme-dark .erc-item h3,
+.theme-dark .prep-step h3,
+.theme-dark .timeoff-card h3,
+.theme-dark section#contact h2 { color: #fff; }
+
+/* ── Coverage ── */
+.theme-dark .plan-pills li {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #fff;
+}
+
+.theme-dark .pill-note { color: rgba(255, 255, 255, 0.78); }
+
+.theme-dark .coverage-list li::before,
+.theme-dark .benefit-list li::before { background: #7DB8FF; }
+
+.theme-dark .benefit-list strong,
+.theme-dark .prep-step strong { color: #fff; }
+
+/* ── Sliders ── */
+.theme-dark .carousel-dot { background: rgba(255, 255, 255, 0.35); }
+.theme-dark .carousel-dot:hover { background: rgba(255, 255, 255, 0.6); }
+.theme-dark .carousel-dot[aria-current="true"] { background: #fff; }
+
+/* ── Employee resource communities ──
+   The logos are colored artwork on a transparent background, so give each a white tile. */
+.theme-dark .erc-logo {
+  background: #fff;
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+}
+
+/* ── Spotlight stories stay white cards so the quotes are easy to read ── */
+.theme-dark .card.story-card {
+  --text: #191919;
+  --body-text: #3F4448;
+  --muted: #3F4448;
+  --brand-slate: #4B6E98;
+  --border: #D0D0D0;
+}
+
+.theme-dark .story-card a { color: var(--brand-primary); }
